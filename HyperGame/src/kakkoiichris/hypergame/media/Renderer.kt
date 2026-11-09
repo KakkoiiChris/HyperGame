@@ -461,25 +461,25 @@ class Renderer(private val context: Graphics2D) {
         )
 
     fun drawSheet(sheet: SpriteSheet, si: Int, x: Int, y: Int) {
-        val (sx, sy) = sheet.getXY(si)
+        val (sx, sy) = sheet.getSpriteCoords(si)
 
         drawSheet(sheet, sx, sy, x, y)
     }
 
     fun drawSheet(sheet: SpriteSheet, si: Int, vector: Vector) {
-        val (sx, sy) = sheet.getXY(si)
+        val (sx, sy) = sheet.getSpriteCoords(si)
 
         drawSheet(sheet, sx, sy, vector)
     }
 
     fun drawSheet(sheet: SpriteSheet, si: Int, x: Int, y: Int, width: Int, height: Int) {
-        val (sx, sy) = sheet.getXY(si)
+        val (sx, sy) = sheet.getSpriteCoords(si)
 
         drawSheet(sheet, sx, sy, x, y, width, height)
     }
 
     fun drawSheet(sheet: SpriteSheet, si: Int, box: Box) {
-        val (sx, sy) = sheet.getXY(si)
+        val (sx, sy) = sheet.getSpriteCoords(si)
 
         drawSheet(sheet, sx, sy, box)
     }
@@ -548,6 +548,15 @@ class Renderer(private val context: Graphics2D) {
     fun drawString(string: String, box: Box, align: Vector) =
         drawString(string, box, align.x, align.y)
 
+    fun drawString(text: Text) {
+        val (string, font, color, bounds, alignX, alignY) = text
+
+        this.font = font
+        this.color = color
+
+        drawString(string, bounds, alignX, alignY)
+    }
+
     fun drawStringLines(
         string: String,
         x: Int,
@@ -600,40 +609,14 @@ class Renderer(private val context: Graphics2D) {
     fun drawStringLines(string: String, box: Box, align: Vector) =
         drawStringLines(string, box, align.x, align.y)
 
-    /*fun drawString(text: Text, vector: Vector, xAlign: Double = 0.5, yAlign: Double = 0.5) {
-        // Set break width to width of Component.
-        val breakWidth = getSize().width as Float
-        var drawPosY = 0f
+    fun drawStringLines(text: Text) {
+        val (string, font, color, bounds, alignX, alignY) = text
 
-        // Set position to the index of the first
-        // character in the paragraph.
-        lineMeasurer.setPosition(paragraphStart)
+        this.font = font
+        this.color = color
 
-        // Get lines from until the entire paragraph
-        // has been displayed.
-        while (lineMeasurer.getPosition() < paragraphEnd) {
-            val layout = lineMeasurer.nextLayout(breakWidth)
-
-            // Compute pen x position. If the paragraph
-            // is right-to-left we will align the
-            // TextLayouts to the right edge of the panel.
-            val drawPosX = if (layout.isLeftToRight())
-                0f
-            else
-                breakWidth - layout.getAdvance()
-
-            // Move y-coordinate by the ascent of the
-            // layout.
-            drawPosY += layout.getAscent()
-
-            // Draw the TextLayout at (drawPosX,drawPosY).
-            layout.draw(g2d, drawPosX, drawPosY)
-
-            // Move y-coordinate in preparation for next
-            // layout.
-            drawPosY += layout.getDescent() + layout.getLeading()
-        }
-    }*/
+        drawStringLines(string, bounds, alignX, alignY)
+    }
 
     fun getCharSize(char: Char): Vector {
         val width = fontMetrics.stringWidth(char.toString()).toDouble()

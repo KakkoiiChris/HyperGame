@@ -35,35 +35,36 @@ object Perlin {
 
     fun noise(x: Double, y: Double, z: Double = Double.MIN_VALUE): Double {
         // Calculate a unit cube that contains the point
-        val xi = floor(x).toInt() and 255
+        val xi = floor(x).toInt()     and 255
         val yi = floor(y).toInt() and 255
         val zi = floor(z).toInt() and 255
 
-        // Find the relative x, y, z of point in cube
+        // Find the relative point within the cube
         val xx = x - floor(x)
         val yy = y - floor(y)
         val zz = z - floor(z)
 
-        // Compute fade curves for each of xx, yy, zz
+        // Compute the fade curve for the relative point
         val u = fade(xx)
         val v = fade(yy)
         val w = fade(zz)
 
-        // Hash co-ordinates of the 8 cube corners and add blended results from 8 corners of cube
-        val a = p[xi] + yi
-        val aa = p[a] + zi
-        val ab = p[a + 1] + zi
-        val b = p[xi + 1] + yi
-        val ba = p[b] + zi
-        val bb = p[b + 1] + zi
+        // Hash the cube corner coordinates and add blended results from the corners
+        val a  = p[xi]     + yi
+        val aa = p[a]      + zi
+        val ab = p[a + 1]  + zi
+        val b  = p[xi + 1] + yi
+        val ba = p[b]      + zi
+        val bb = p[b + 1]  + zi
 
-        val laaa = grad(p[aa], xx, yy, zz)
-        val laab = grad(p[ba], xx - 1, yy, zz)
-        val laba = grad(p[ab], xx, yy - 1, zz)
-        val labb = grad(p[bb], xx - 1, yy - 1, zz)
-        val lbaa = grad(p[aa + 1], xx, yy, zz - 1)
-        val lbab = grad(p[ba + 1], xx - 1, yy, zz - 1)
-        val lbba = grad(p[ab + 1], xx, yy - 1, zz - 1)
+        // Break equation down into readable chunks
+        val laaa = grad(p[aa],     xx,     yy,     zz)
+        val laab = grad(p[ba],     xx - 1, yy,     zz)
+        val laba = grad(p[ab],     xx,     yy - 1, zz)
+        val labb = grad(p[bb],     xx - 1, yy - 1, zz)
+        val lbaa = grad(p[aa + 1], xx,     yy,     zz - 1)
+        val lbab = grad(p[ba + 1], xx - 1, yy,     zz - 1)
+        val lbba = grad(p[ab + 1], xx,     yy - 1, zz - 1)
         val lbbb = grad(p[bb + 1], xx - 1, yy - 1, zz - 1)
 
         val laa = lerp(u, laaa, laab)

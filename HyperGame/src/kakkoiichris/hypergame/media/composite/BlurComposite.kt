@@ -5,14 +5,15 @@
  *             Kotlin 2D Game Development Library             *
  *              Copyright (C) 2021, KakkoiiChris              *
  **************************************************************/
-package kakkoiichris.hypergame.media
+package kakkoiichris.hypergame.media.composite
 
+import kakkoiichris.hypergame.media.ColorOp
+import kakkoiichris.hypergame.media.checkRaster
 import kakkoiichris.hypergame.util.math.clamp
 import java.awt.Composite
 import java.awt.CompositeContext
 import java.awt.RenderingHints
 import java.awt.image.ColorModel
-import java.awt.image.DataBuffer
 import java.awt.image.Raster
 import java.awt.image.WritableRaster
 import kotlin.math.min

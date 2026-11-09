@@ -1,6 +1,6 @@
 import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
-import kakkoiichris.hypergame.media.BlendComposite
+import kakkoiichris.hypergame.media.composite.BlendComposite
 import kakkoiichris.hypergame.media.BlendMode
 import kakkoiichris.hypergame.media.Renderable
 import kakkoiichris.hypergame.media.Renderer

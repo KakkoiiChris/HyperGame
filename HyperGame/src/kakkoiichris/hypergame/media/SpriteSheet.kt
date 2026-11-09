@@ -32,7 +32,9 @@ class SpriteSheet(val sprite: Sprite, val spriteWidth: Int, val spriteHeight: In
             return spriteList.toTypedArray()
         }
 
-    fun getXY(i: Int) =
+    constructor(sprite: Sprite, spriteSize: Int) : this(sprite, spriteSize, spriteSize)
+
+    fun getSpriteCoords(i: Int) =
         i % columns to i / columns
 
     operator fun get(x: Int, y: Int) =

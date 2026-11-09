@@ -1,18 +1,26 @@
+import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
-import kakkoiichris.hypergame.media.BlurComposite
 import kakkoiichris.hypergame.media.Renderer
 import kakkoiichris.hypergame.media.Sprite
+import kakkoiichris.hypergame.media.composite.BlurComposite
 import kakkoiichris.hypergame.util.Time
-import kakkoiichris.hypergame.view.Sketch
+import kakkoiichris.hypergame.view.Config
 import kakkoiichris.hypergame.view.View
+import kakkoiichris.hypergame.view.Window
 import java.awt.Color
 
 fun main() {
-    Blur.open()
+    val config = Config(300, 300, scale = 3, title = "Blur")
+    val window = Window(config)
+
+    window.open(Blur)
 }
 
-object Blur : Sketch(300, 300, "Blur") {
+object Blur : Game {
     private val icon = Sprite.load("/kakkoiichris/hypergame/img/font16.png")
+
+    override fun init(view: View) {
+    }
 
     override fun update(view: View, time: Time, input: Input) {
     }
@@ -33,5 +41,8 @@ object Blur : Sketch(300, 300, "Blur") {
         renderer.composite = composite
 
         renderer.fillRoundRect(view.input.x - 50, view.input.y - 50, 100, 100, 20, 20)
+    }
+
+    override fun halt(view: View) {
     }
 }

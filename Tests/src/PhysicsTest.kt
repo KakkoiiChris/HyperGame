@@ -1,66 +1,42 @@
+import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
-import kakkoiichris.hypergame.input.Key
 import kakkoiichris.hypergame.media.Renderer
 import kakkoiichris.hypergame.physics.World
-import kakkoiichris.hypergame.physics.createBoxBody
-import kakkoiichris.hypergame.physics.createCircleBody
+import kakkoiichris.hypergame.scene.SceneManager
 import kakkoiichris.hypergame.util.Time
-import kakkoiichris.hypergame.util.math.Vector
-import kakkoiichris.hypergame.view.Sketch
+import kakkoiichris.hypergame.view.Config
 import kakkoiichris.hypergame.view.View
+import kakkoiichris.hypergame.view.Window
 import java.awt.Color
-import kotlin.random.Random
+
+const val WIDTH = 1029
+const val HEIGHT = 720
 
 fun main() {
-    PhysicsTest.open()
+    val config = Config(width = WIDTH, height = HEIGHT, title = "Physics Test")
+    val window = Window(config)
+
+    window.open(PhysicsTest)
 }
 
-object PhysicsTest : Sketch(800, 600, "Physics") {
-    private val world = World()
-
-    private var zoom = 20.0
+object PhysicsTest : Game {
+    private val sceneManager = SceneManager()
 
     override fun init(view: View) {
-        world.clear()
+        sceneManager.push(World())
 
-        val padding = 20.0
-
-        repeat(10) {
-            val isCircle = Random.nextBoolean()
-
-            val position = (Vector.random() - 0.5) * 8
-
-            val body = if (isCircle) {
-                createCircleBody(3.0, position, 2.0, 0.5, false) ?: error("BAD CIRCLE")
-            }
-            else {
-                createBoxBody(3.0, 3.0, position, 2.0, 0.5, false) ?: error("BAD BOX")
-            }
-
-            world.addBody(body)
-        }
+        sceneManager.init(view, this)
     }
 
     override fun update(view: View, time: Time, input: Input) {
-        if (input.keyDown(Key.UP)) {
-            zoom *= 2.0
-        }
-
-        if (input.keyDown(Key.DOWN)) {
-            zoom /= 2.0
-        }
+        sceneManager.update(view, this, time, input)
     }
 
     override fun render(view: View, renderer: Renderer) {
-        renderer.withState {
-            color = Color.BLACK
-            renderer.fillRect(view.bounds)
+        sceneManager.render(view, this, renderer)
+    }
 
-            translate(view.bounds.center)
-            scale(1.0, -1.0)
-            scale(zoom)
-
-            world.render(view, this@PhysicsTest, renderer)
-        }
+    override fun halt(view: View) {
+        sceneManager.halt(view, this)
     }
 }

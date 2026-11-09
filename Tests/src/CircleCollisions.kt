@@ -32,9 +32,9 @@ object CircleCollisions : Sketch(900, 900, "Circle Collisions", 144.0) {
     override fun init(view: View) {
         val random = Random(0xCBA)
 
-        balls = List(600) {
+        balls = List(60) {
             val position = Vector.random(random) * view.size
-            val radius = (random.nextDouble() * 18) + 2
+            val radius = (random.nextDouble() * 18) + 22
             val mass = (random.nextDouble() * 25) + 5
             val color = Color(random.nextInt(0x1000000))
 
@@ -51,13 +51,15 @@ object CircleCollisions : Sketch(900, 900, "Circle Collisions", 144.0) {
             balls.firstOrNull {
                 input.mouse in it
             }?.apply {
-                reset()
+                grab()
 
                 held = this
             }
         }
 
         if (input.buttonUp(LEFT)) {
+            held?.release()
+
             held = null
         }
 
@@ -69,6 +71,7 @@ object CircleCollisions : Sketch(900, 900, "Circle Collisions", 144.0) {
             if (held != null) {
                 held!!.velocity.x = (held!!.position.x - input.x) * .1
                 held!!.velocity.y = (held!!.position.y - input.y) * .1
+                held!!.release()
                 held = null
             }
         }
@@ -146,18 +149,27 @@ class Ball(
 
     private var acceleration = Vector()
 
+    private var held = false
+
     fun distanceTo(other: Ball) =
         position.distanceTo(other.position)
 
-    fun reset() {
+    fun grab() {
         velocity.zero()
         acceleration.zero()
+        held = true
+    }
+
+    fun release() {
+        held = false
     }
 
     operator fun contains(vector: Vector) =
         position.distanceTo(vector) <= radius
 
     override fun update(view: View, game: Game, time: Time, input: Input) {
+        if(held) return
+
         velocity += acceleration * time.delta
         position += velocity
 
