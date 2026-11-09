@@ -5,15 +5,21 @@ import kakkoiichris.hypergame.input.Input
 import kakkoiichris.hypergame.media.Renderable
 import kakkoiichris.hypergame.media.Renderer
 import kakkoiichris.hypergame.util.Time
+import kakkoiichris.hypergame.util.math.Vector
 import kakkoiichris.hypergame.view.View
 import java.awt.Color
 import kotlin.random.Random
 
-class FireEffect(var x: Double, var y: Double, var size: Int) : Renderable {
+class FireEffect(x: Double, y: Double, var size: Int) : Renderable {
     private val particles = mutableListOf<Particle>()
     private val gravity = -3.0
     private val particleLifetime = 20
+    private var position = Vector(x, y)
     var active = false
+
+    fun update_pos(vector: Vector) {
+        position = vector
+    }
 
     fun startParticles() {
         active = true
