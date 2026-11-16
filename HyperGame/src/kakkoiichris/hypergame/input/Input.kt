@@ -40,6 +40,10 @@ class Input internal constructor(private val view: View) : KeyListener,
     var inWindow = false
         private set
 
+    var keyboardEnabled = true
+
+    var mouseEnabled = true
+
     private val typed = mutableListOf<Char>()
 
     internal fun poll(time: Time) {
@@ -51,22 +55,22 @@ class Input internal constructor(private val view: View) : KeyListener,
     }
 
     fun keyDown(key: Key) =
-        keys[key.code]!!.isDown
+        keyboardEnabled && keys[key.code]!!.isDown
 
     fun keyHeld(key: Key) =
-        keys[key.code]!!.isHeld
+        keyboardEnabled && keys[key.code]!!.isHeld
 
     fun keyUp(key: Key) =
-        keys[key.code]!!.isUp
+        keyboardEnabled && keys[key.code]!!.isUp
 
     fun anyKeyHeld() =
-        keys.any { it.value.isHeld }
+        keyboardEnabled && keys.any { it.value.isHeld }
 
     fun anyKeyDown() =
-        keys.any { it.value.isDown }
+        keyboardEnabled && keys.any { it.value.isDown }
 
     fun anyKeyUp() =
-        keys.any { it.value.isUp }
+        keyboardEnabled && keys.any { it.value.isUp }
 
     fun keyCount(key: Key) =
         keys[key.code]!!.pressCount
@@ -75,22 +79,22 @@ class Input internal constructor(private val view: View) : KeyListener,
         typed.removeFirstOrNull()
 
     fun buttonDown(button: Button) =
-        buttons[button.code]!!.isDown
+        mouseEnabled && buttons[button.code]!!.isDown
 
     fun buttonHeld(button: Button) =
-        buttons[button.code]!!.isHeld
+        mouseEnabled && buttons[button.code]!!.isHeld
 
     fun buttonUp(button: Button) =
-        buttons[button.code]!!.isUp
+        mouseEnabled && buttons[button.code]!!.isUp
 
     fun anyButtonHeld() =
-        buttons.any { it.value.isHeld }
+        mouseEnabled && buttons.any { it.value.isHeld }
 
     fun anyButtonDown() =
-        buttons.any { it.value.isDown }
+        mouseEnabled && buttons.any { it.value.isDown }
 
     fun anyButtonUp() =
-        buttons.any { it.value.isUp }
+        mouseEnabled && buttons.any { it.value.isUp }
 
     fun buttonCount(button: Button) =
         buttons[button.code]!!.pressCount
