@@ -20,7 +20,7 @@ import kotlin.random.Random
  */
 open class Vector(var x: Double = 0.0, var y: Double = 0.0) {
     var magnitude
-        get() = sqrt(x.pow(2.0) + y.pow(2.0))
+        get() = sqrt(x * x + y * y)
         set(value) {
             normalize()
             times(value)

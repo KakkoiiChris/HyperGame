@@ -108,13 +108,13 @@ open class World : Scene {
 
         val ballGravity = dice.getGravity()
 
-        balls += Ball(
+        /*balls += Ball(
             x,
             y,
             balls.size,
             ballGravity,
             maxLevel = currentLevel
-        )
+        )*/
     }
 
     override fun render(view: View, game: Game, renderer: Renderer) {

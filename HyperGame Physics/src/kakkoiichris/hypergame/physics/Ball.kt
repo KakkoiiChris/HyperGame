@@ -52,7 +52,7 @@ class Ball(
     private var scored = false
     private var shot_frames = 0
     private val bounce_stop = 0.3
-
+    private val ashes = mutableListOf<Ash>()
     private val bounds get() = Box(position.x, position.y, radius * 2.0, radius * 2.0)
 
     private fun makeCircularImage(radius: Int): Sprite {
@@ -231,32 +231,35 @@ class Ball(
         }
     }
 
-    def increase_burn(self):
-    if self.fire_effect.active:
-    self.burn_level = self.burn_level + random.uniform(0.1, 0.3)
-    if self.burn_level >= max_burn_level:
-    if self.deathSound is not None:
-    self.deathSound.play()
-    # ASHES nonsense here
-    for dx in range(-int(self.radius), int(self.radius) + 1, 8):
-    for dy in range(-int(self.radius), int(self.radius) + 1, 8):
-    if (
-    dx * dx + dy * dy <= self.radius * self.radius
-    ):  ##literally span then inside the entire ball circle
-    ashes.append(
-    Ash(
-    position.x=self.position.x + dx,
-    position.y=self.position.y + dy,
-    id=len(ashes),
-    gravity=self.gravity,
-    speed.x=self.speed.x
-    + random.uniform(
-    -1, 1
-    ),  # give the ashes left/right motion
-    speed.y=self.speed.y + random.uniform(-1, 0),
-    )
-    )  # screw it, also up/down random
-    self.active = False
+    private fun increase_burn() {
+        if (fire_effect.active) {
+            burn_level += Random.nextDouble(0.1, 0.3)
+        }
+
+        /*if (burn_level >= max_burn_level) {
+            if (deathSound is not None){
+                deathSound.play()
+            }
+
+            // ASHES nonsense here
+            for (dx in -radius.toInt()..radius step 8) {
+                for (dy in -radius.toInt()..radius step 8) {
+                    //literally span then inside the entire ball circle
+                    if (dx * dx + dy * dy <= radius * radius) {
+                        ashes += Ash(
+                            position.x + dx,
+                            position.y + dy,
+                            ashes.size,
+                            gravity,
+                            speed.x + Random.nextDouble(-1, 1), // give the ashes left / right motion
+                            speed.y + Random.nextDouble(-1, 0),
+                        )  //screw it, also up/down random
+                    }
+                }
+            }
+            active = false
+        }*/
+    }
 
     private fun handleGrab(mouseX: Int, mouseY: Int) {
         prevGrabbedPos = position.copy()

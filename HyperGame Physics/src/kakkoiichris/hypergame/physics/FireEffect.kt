@@ -30,7 +30,7 @@ class FireEffect(x: Double, y: Double, var size: Int) : Renderable {
     }
 
     fun addParticle() {
-        val x = Random.nextInt((x - size).toInt(), (x + size).toInt())
+        /*val x = Random.nextInt((x - size).toInt(), (x + size).toInt())
         val y = Random.nextInt((y - size).toInt(), (y + size).toInt())
         val size = Random.nextInt(2, 10)
         val direction = Random.nextInt(-1, 1)
@@ -38,7 +38,7 @@ class FireEffect(x: Double, y: Double, var size: Int) : Renderable {
 
         val particle = Particle(x.toDouble(), y.toDouble(), size, gravity, direction, particleLifetime, color)
 
-        particles += particle
+        particles += particle*/
     }
 
     fun removeParticle(particle: Particle) {
