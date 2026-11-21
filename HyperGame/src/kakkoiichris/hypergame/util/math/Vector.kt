@@ -22,7 +22,7 @@ open class Vector(var x: Double = 0.0, var y: Double = 0.0) {
     var magnitude
         get() = sqrt(x * x + y * y)
         set(value) {
-            normalize()
+            normal()
             times(value)
         }
 
@@ -53,11 +53,18 @@ open class Vector(var x: Double = 0.0, var y: Double = 0.0) {
         y = 0.0
     }
 
-    fun normalize() =
+    fun normal() =
         div(magnitude)
 
     fun normalTo(v: Vector) =
         (v - this).div(distanceTo(v))
+
+    fun normalize() {
+        val mag = if (magnitude != 0.0) magnitude else 1.0
+
+        x /= mag
+        y /= mag
+    }
 
     fun distanceTo(v: Vector) =
         sqrt((x - v.x) * (x - v.x) + (y - v.y) * (y - v.y))
