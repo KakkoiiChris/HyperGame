@@ -12,6 +12,8 @@ import java.awt.geom.Ellipse2D
 import java.awt.geom.Rectangle2D
 
 /**
+ * HyperGame > Box.kt
+ * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander
@@ -84,7 +86,12 @@ open class Box(var x: Double = 0.0, var y: Double = 0.0, var width: Double = 0.0
     val ellipse2D
         get() = Ellipse2D.Double(x, y, width, height)
 
-    constructor(x: Int, y: Int, width: Int, height: Int) : this(x.toDouble(), y.toDouble(), width.toDouble(), height.toDouble())
+    constructor(x: Int, y: Int, width: Int, height: Int) : this(
+        x.toDouble(),
+        y.toDouble(),
+        width.toDouble(),
+        height.toDouble()
+    )
 
     constructor(other: Box) : this(other.x, other.y, other.width, other.height)
 
@@ -138,6 +145,12 @@ open class Box(var x: Double = 0.0, var y: Double = 0.0, var width: Double = 0.0
 
     operator fun component4() = height
 
+    operator fun times(scalar: Double) =
+        Box(x * scalar, y * scalar, width * scalar, height * scalar)
+
+    operator fun div(scalar: Double) =
+        Box(x / scalar, y / scalar, width / scalar, height / scalar)
+
     fun intersects(box: Box): Boolean {
         if (left >= box.right || box.left >= right || top >= box.bottom || box.top >= bottom) {
             return false
@@ -185,10 +198,5 @@ open class Box(var x: Double = 0.0, var y: Double = 0.0, var width: Double = 0.0
         Box(x, y, width, height)
 
     override fun toString() =
-        """"${javaClass.simpleName}" : {
-            |  "x":      $x,
-            |  "y":      $y,
-            |  "width":  $width,
-            |  "height": $height
-            |}""".trimMargin()
+        "${javaClass.simpleName} { 'x' : $x, 'y' : $y, 'width' : $width, 'height' : $height }"
 }
