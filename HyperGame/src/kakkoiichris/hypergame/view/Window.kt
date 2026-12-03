@@ -17,6 +17,8 @@ import java.awt.event.WindowEvent
 import java.awt.image.BufferedImage
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander

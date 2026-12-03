@@ -10,7 +10,7 @@ package kakkoiichris.hypergame.input
 import java.awt.event.KeyEvent
 
 /**
- * ClassDescription
+ * HyperGame > Key.kt
  *
  * @author Christian Bryce Alexander
  * @since 2/7/2018, 00:31

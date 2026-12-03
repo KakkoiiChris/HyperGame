@@ -13,6 +13,8 @@ import kotlin.math.*
 import kotlin.random.Random
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander
@@ -155,10 +157,7 @@ open class Vector(var x: Double = 0.0, var y: Double = 0.0) {
         Vector(x, y)
 
     override fun toString() =
-        """"${javaClass.simpleName}" : {
-            |  "x" : $x,
-            |  "y" : $y
-            |}""".trimMargin()
+        "${javaClass.simpleName} { 'x' : $x, 'y' : $y }"
 
     companion object {
         fun random(random: Random = Random.Default) =

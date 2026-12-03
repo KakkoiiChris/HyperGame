@@ -9,6 +9,7 @@ package kakkoiichris.hypergame.play
 
 import kakkoiichris.hypergame.media.Renderable
 import kakkoiichris.hypergame.util.math.Box
+import kakkoiichris.hypergame.util.math.Vector
 
 /**
  * HyperGame Play
@@ -21,4 +22,12 @@ import kakkoiichris.hypergame.util.math.Box
  *
  * @author Christian Bryce Alexander
  */
-abstract class Entity(x: Double, y: Double, width: Double, height: Double) : Box(x, y, width, height), Renderable
+abstract class Entity(
+    val level: Level,
+    x: Double,
+    y: Double,
+    width: Double,
+    height: Double
+) : Box(x, y, width, height), Renderable {
+    val velocity = Vector()
+}

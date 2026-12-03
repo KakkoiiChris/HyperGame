@@ -7,7 +7,6 @@
  **************************************************************/
 package kakkoiichris.hypergame.data.json
 
-
 internal class Lexer(private val src: String) : Iterator<Token<*>> {
     private companion object {
         private const val NUL = '\u0000'

@@ -14,6 +14,8 @@ import java.awt.Color.HSBtoRGB
 import java.awt.Color.RGBtoHSB
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which changes the hue of the [Sprite].
  *
  * @author Christian Bryce Alexander

@@ -15,6 +15,8 @@ import java.awt.Point
 import java.awt.event.*
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander

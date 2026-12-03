@@ -12,6 +12,8 @@ import kakkoiichris.hypergame.util.Time
 import java.awt.Color
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A dynamic [ColorFilter] whose values cycle through the rainbow.
  *
  * @author Christian Bryce Alexander

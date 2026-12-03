@@ -12,6 +12,8 @@ import kakkoiichris.hypergame.media.GrayscaleMode
 import kakkoiichris.hypergame.media.Sprite
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which applies a gray-scale effect to the [Sprite].
  *
  * @author Christian Bryce Alexander

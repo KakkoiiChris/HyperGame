@@ -14,6 +14,8 @@ import java.awt.image.DataBufferInt
 import javax.imageio.ImageIO
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander

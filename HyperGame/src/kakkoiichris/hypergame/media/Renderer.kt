@@ -22,6 +22,8 @@ import java.util.*
 
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander

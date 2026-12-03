@@ -12,6 +12,8 @@ import kakkoiichris.hypergame.util.Time
 import kotlin.random.Random
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander

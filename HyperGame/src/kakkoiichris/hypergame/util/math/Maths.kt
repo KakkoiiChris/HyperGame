@@ -10,6 +10,8 @@ package kakkoiichris.hypergame.util.math
 import kotlin.math.abs
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander
@@ -134,5 +136,5 @@ fun Double.wrap(min: Double, max: Double) =
 fun Int.wrap(min: Int, max: Int) =
     (((this - min) + (max - min + 1)) % (max - min + 1)) + min
 
-fun Double.map(fromMin: Double, fromMax: Double, toMin: Double, toMax: Double) =
+fun Double.mapAll(fromMin: Double, fromMax: Double, toMin: Double, toMax: Double) =
     (this - fromMin) * (toMax - toMin) / (fromMax - fromMin) + toMin

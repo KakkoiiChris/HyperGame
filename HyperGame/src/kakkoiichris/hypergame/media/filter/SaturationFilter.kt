@@ -13,6 +13,8 @@ import kakkoiichris.hypergame.util.math.avg
 import kakkoiichris.hypergame.util.math.clamp
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which applies an desaturation or oversaturation effect to
  * the [Sprite].
  *

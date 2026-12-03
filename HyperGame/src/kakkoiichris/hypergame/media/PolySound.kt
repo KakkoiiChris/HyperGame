@@ -14,6 +14,8 @@ import javax.sound.sampled.LineEvent
 import kotlin.concurrent.thread
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander

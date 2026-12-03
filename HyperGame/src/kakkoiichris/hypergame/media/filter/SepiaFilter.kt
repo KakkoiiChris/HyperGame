@@ -12,6 +12,8 @@ import kakkoiichris.hypergame.media.Sprite
 import kotlin.math.min
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which applies a sepia-tone effect to the [Sprite].
  *
  * @author Christian Bryce Alexander

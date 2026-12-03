@@ -10,6 +10,8 @@ package kakkoiichris.hypergame.media.filter
 import kakkoiichris.hypergame.media.ColorOp
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which inverts all three RGB channels in the [Sprite].
  *
  * @author Christian Bryce Alexander

@@ -13,6 +13,8 @@ import kakkoiichris.hypergame.util.math.clamp
 import kotlin.random.Random
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A dynamic [Filter] which applies a colored noise to the [Sprite].
  *
  * @author Christian Bryce Alexander

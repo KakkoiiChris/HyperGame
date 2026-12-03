@@ -12,10 +12,13 @@ import kakkoiichris.hypergame.media.Sprite
 import kakkoiichris.hypergame.util.math.clamp
 
 /**
+ * HyperGame > BlurFilter.kt
+ * Copyright (C) 2015, KakkoiiChris
+ * Saturday, April 23, 2016, 9:12:14 PM
+ *
  * A [Filter] which applies a simple 3x3 box blur to the [Sprite].
  *
  * @author Christian Bryce Alexander
- * @since Apr 23, 2016, 9:12:14 PM
  */
 class BlurFilter(var kernel: Kernel) : Filter {
     override fun apply(width: Int, height: Int, pixels: IntArray) {

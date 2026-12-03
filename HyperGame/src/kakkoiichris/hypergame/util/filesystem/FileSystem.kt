@@ -20,6 +20,8 @@ import java.io.File
 import java.nio.file.Paths
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * HyperGame
  *
  * Copyright (C) 2023, KakkoiiChris

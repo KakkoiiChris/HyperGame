@@ -12,11 +12,13 @@ import kakkoiichris.hypergame.media.Sprite
 import kakkoiichris.hypergame.util.math.clamp
 
 /**
- * A [Filter] which adjusts the percentage of the alpha channel in the
- * [Sprite].
+ * HyperGame > AcidFilter.kt
+ * Copyright (C) 2015, KakkoiiChris
+ * Monday, December 14, 2015, 5:34:09 AM
+ *
+ * A [Filter] which adjusts the percentage of the alpha channel in the [Sprite].
  *
  * @author Christian Bryce Alexander
- * @since Dec 14, 2015, 5:34:09 AM
  */
 class AlphaFilter(alpha: Double) : Filter {
     var alpha: Double = 0.0

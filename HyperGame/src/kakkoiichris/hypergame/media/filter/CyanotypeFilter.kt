@@ -10,6 +10,8 @@ package kakkoiichris.hypergame.media.filter
 import kakkoiichris.hypergame.media.GrayscaleMode
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which applies a cyanotype effect to the [Sprite].
  *
  * @author Christian Bryce Alexander

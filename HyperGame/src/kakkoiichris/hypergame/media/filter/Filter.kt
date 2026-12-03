@@ -8,6 +8,8 @@
 package kakkoiichris.hypergame.media.filter
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [FunctionalInterface] which is used to filter a [Sprite], and
  * defines the rule(s) for determining the values for each pixel.
  *

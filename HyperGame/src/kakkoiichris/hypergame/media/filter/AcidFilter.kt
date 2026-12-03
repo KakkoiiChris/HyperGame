@@ -11,11 +11,13 @@ import kakkoiichris.hypergame.media.Sprite
 import kakkoiichris.hypergame.util.Time
 
 /**
- * A dynamic [Filter] which applies a trippy, repetitive effect to the
- * [Sprite].
+ * HyperGame > AcidFilter.kt
+ * Copyright (C) 2015, KakkoiiChris
+ * Monday, December 14, 2015, 4:13:30 AM
+ *
+ * A dynamic [Filter] which applies a trippy, repetitive effect to the [Sprite].
  *
  * @author Christian Bryce Alexander
- * @since Dec 14, 2015, 4:13:30 AM
  */
 class AcidFilter : DynamicFilter {
     private var offset = 0.0
@@ -26,7 +28,9 @@ class AcidFilter : DynamicFilter {
 
     override fun apply(width: Int, height: Int, pixels: IntArray) {
         for (i in pixels.indices) {
-            pixels[i] += pixels[((i + offset) % pixels.size).toInt()] + i
+            val index = ((i + offset) % pixels.size).toInt()
+
+            pixels[i] += pixels[index] + i
         }
     }
 }

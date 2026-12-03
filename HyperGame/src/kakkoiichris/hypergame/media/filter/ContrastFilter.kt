@@ -11,6 +11,8 @@ import kakkoiichris.hypergame.media.ColorOp
 import kakkoiichris.hypergame.util.math.clamp
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which changes the contrast of the [Sprite].
  *
  * @author Christian Bryce Alexander

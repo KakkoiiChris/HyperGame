@@ -11,6 +11,8 @@ import kakkoiichris.hypergame.media.ColorOp
 import kakkoiichris.hypergame.media.Sprite
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which adjusts the percentage of all three RGB channels in
  * the [Sprite].
  *

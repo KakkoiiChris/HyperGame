@@ -13,6 +13,8 @@ import kakkoiichris.hypergame.util.Time
 import kakkoiichris.hypergame.view.View
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * ClassDescription
  *
  * @author Christian Bryce Alexander

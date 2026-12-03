@@ -12,6 +12,8 @@ import kakkoiichris.hypergame.util.math.wrap
 import kotlin.math.sin
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A dynamic [Filter] which applies a vertically sinuous effect to the
  * [Sprite].
  *

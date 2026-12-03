@@ -12,6 +12,8 @@ import kakkoiichris.hypergame.media.Sprite
 import kakkoiichris.hypergame.util.math.clamp
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which applies a brightness effect to the [Sprite].
  *
  * @author Christian Bryce Alexander

@@ -8,6 +8,8 @@
 package kakkoiichris.hypergame.media.filter
 
 /**
+ * HyperGame > BlurFilter.kt
+ *  * Copyright (C) 2015, KakkoiiChris
  * A [Filter] which replaces one set of colors in a [Sprite] with
  * another set of colors.
  *
