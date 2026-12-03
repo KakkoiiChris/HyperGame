@@ -10,9 +10,11 @@ package kakkoiichris.hypergame.play
 import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
 import kakkoiichris.hypergame.input.Key
+import kakkoiichris.hypergame.input.VectorMap
 import kakkoiichris.hypergame.media.*
 import kakkoiichris.hypergame.util.Time
 import kakkoiichris.hypergame.util.math.Box
+import kakkoiichris.hypergame.util.math.tween
 import kakkoiichris.hypergame.view.View
 
 /**
@@ -26,19 +28,14 @@ import kakkoiichris.hypergame.view.View
  *
  * @author Christian Bryce Alexander
  */
-class Level(private val viewport: Box, val cols: Int, val rows: Int) : Renderable {
-    private val blockSize = 16
-
-    private val blocks = Array<Block>(cols * rows) { Block.Empty }
-
-    val width = cols * blockSize
-    val height = rows * blockSize
+class Level(private val viewport: Box, val cols: Int, val rows: Int, val blockSize: Int) : Renderable {
+    private val blocks: Array<Block>
 
     private val tileSet: SpriteSheet
 
     private val entities = mutableListOf<Entity>()
 
-    private val camera = Camera(this, viewport.copy(x = 0.0, y = 0.0))
+    private val camera = Camera(this, viewport.copy(x = 0.0, y = 0.0) / blockSize.toDouble())
 
     init {
         val size = blockSize * 2
@@ -47,7 +44,9 @@ class Level(private val viewport: Box, val cols: Int, val rows: Int) : Renderabl
 
         tileSet = SpriteSheet(tiles, blockSize, blockSize)
 
-        val e = TestEntity()
+        blocks = Array(cols * rows) { MyBlocks.random() }
+
+        val e = TestEntity(this)
 
         entities += e
 
@@ -73,7 +72,7 @@ class Level(private val viewport: Box, val cols: Int, val rows: Int) : Renderabl
 
         renderer.push()
 
-        renderer.translate(-camera.position)
+        renderer.translate(-camera.position * blockSize)
 
         for (y in 0..<rows) {
             val by = y * blockSize
@@ -106,42 +105,40 @@ class Level(private val viewport: Box, val cols: Int, val rows: Int) : Renderabl
     }
 }
 
-enum class MyBlocks : Block {
-    A, B, C, D;
+enum class MyBlocks(override val collider: Block.Collider) : Block {
+    A(Block.Collider.NONE),
+    B(Block.Collider.NONE),
+    C(Block.Collider.BOX),
+    D(Block.Collider.BOX);
 
-    override val spriteIndex: Int
-        get() = ordinal
-
-    override val collider: Block.Collider
-        get() = Block.Collider.BOX
+    override val spriteIndex = ordinal
 
     companion object {
         fun random() = entries.random()
     }
 }
 
-class TestEntity : Entity(0.0, 0.0, 16.0, 16.0) {
+class TestEntity(level: Level) : Entity(level, 0.0, 0.0, 1.0, 1.0) {
+    private val wasd = VectorMap.getWASD(velocity)
+
+    private val walkSpeed = 0.1
+    private val runSpeed = 0.25
+
+    private var speed = 0.0
+
     override fun update(view: View, game: Game, time: Time, input: Input) {
-        if (input.keyHeld(Key.W)) {
-            y -= time.delta
-        }
+        wasd.update(input)
 
-        if (input.keyHeld(Key.S)) {
-            y += time.delta
-        }
+        val targetSpeed = if (input.keyHeld(Key.J)) runSpeed else walkSpeed
 
-        if (input.keyHeld(Key.A)) {
-            x -= time.delta
-        }
+        speed = speed.tween(targetSpeed, 0.1, 0.001)
 
-        if (input.keyHeld(Key.D)) {
-            x += time.delta
-        }
+        position += velocity * speed * time.delta
     }
 
     override fun render(view: View, game: Game, renderer: Renderer) {
         renderer.color = Colors.CSS.mediumPurple
 
-        renderer.fillOval(this)
+        renderer.fillOval(this * level.blockSize.toDouble())
     }
 }

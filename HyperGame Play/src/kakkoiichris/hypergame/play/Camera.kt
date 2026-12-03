@@ -31,7 +31,7 @@ import kakkoiichris.hypergame.view.View
 open class Camera(private val level: Level, bounds: Box) : Box(bounds), Renderable {
     var target: Entity? = null
 
-    var velocity: Vector? = Vector(1.0, 0.0)
+    var velocity: Vector? = null
 
     var followHorizontal = true
     var followVertical = true
@@ -78,8 +78,8 @@ open class Camera(private val level: Level, bounds: Box) : Box(bounds), Renderab
         }
 
         if (lockToEdges) {
-            x = x.clamp(0.0, level.width - width)
-            y = y.clamp(0.0, level.height - height)
+            x = x.clamp(0.0, level.cols - width)
+            y = y.clamp(0.0, level.rows - height)
         }
     }
 

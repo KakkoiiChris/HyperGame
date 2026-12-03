@@ -28,7 +28,7 @@ object Level : Game {
     private lateinit var level: Level
 
     override fun init(view: View) {
-        level = Level(view.bounds.resized(-10.0), 30, 30)
+        level = Level(view.bounds.resized(-10.0), 30, 30, 16)
     }
 
     override fun update(view: View, time: Time, input: Input) {
