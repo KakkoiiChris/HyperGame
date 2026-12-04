@@ -10,7 +10,7 @@ package kakkoiichris.hypergame.view
 import kakkoiichris.hypergame.Game
 
 abstract class Sketch(width: Int, height: Int, title: String, frameRate: Double = 60.0) : Game {
-    private val window: Window
+    val window: Window
 
     init {
         val config = Config(

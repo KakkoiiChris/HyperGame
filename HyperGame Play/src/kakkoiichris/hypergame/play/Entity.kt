@@ -23,11 +23,12 @@ import kakkoiichris.hypergame.util.math.Vector
  * @author Christian Bryce Alexander
  */
 abstract class Entity(
-    val level: Level,
     x: Double,
     y: Double,
     width: Double,
     height: Double
 ) : Box(x, y, width, height), Renderable {
     val velocity = Vector()
+
+    lateinit var level: Level
 }

@@ -9,12 +9,11 @@ package kakkoiichris.hypergame.play
 
 import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
-import kakkoiichris.hypergame.input.Key
-import kakkoiichris.hypergame.input.VectorMap
-import kakkoiichris.hypergame.media.*
+import kakkoiichris.hypergame.media.Renderable
+import kakkoiichris.hypergame.media.Renderer
+import kakkoiichris.hypergame.media.SpriteSheet
 import kakkoiichris.hypergame.util.Time
 import kakkoiichris.hypergame.util.math.Box
-import kakkoiichris.hypergame.util.math.tween
 import kakkoiichris.hypergame.view.View
 
 /**
@@ -28,33 +27,50 @@ import kakkoiichris.hypergame.view.View
  *
  * @author Christian Bryce Alexander
  */
-class Level(private val viewport: Box, val cols: Int, val rows: Int, val blockSize: Int) : Renderable {
-    private val blocks: Array<Block>
+class Level(
+    val viewport: Box,
+    val cols: Int,
+    val rows: Int,
+    val blockSize: Int,
+    val tileSet: SpriteSheet,
+    val blocks: Array<Block>
+) : Renderable {
+    val entities = mutableListOf<Entity>()
 
-    private val tileSet: SpriteSheet
-
-    private val entities = mutableListOf<Entity>()
-
-    private val camera = Camera(this, viewport.copy(x = 0.0, y = 0.0) / blockSize.toDouble())
-
-    init {
-        val size = blockSize * 2
-        val sizeSq = size * size
-        val tiles = Sprite(size, size, IntArray(sizeSq) { i -> (i * (0xFFFFFF / sizeSq)) or 0xFF000000.toInt() })
-
-        tileSet = SpriteSheet(tiles, blockSize, blockSize)
-
-        blocks = Array(cols * rows) { MyBlocks.random() }
-
-        val e = TestEntity(this)
-
-        entities += e
-
-        camera.target = e
-    }
+    val camera = Camera(this, viewport.copy(x = 0.0, y = 0.0) / blockSize.toDouble())
 
     fun addEntity(entity: Entity) {
+        entity.level = this
+
         entities += entity
+
+        if (camera.target == null) {
+            camera.target = entity
+        }
+    }
+
+    fun collides(entity: Entity): Boolean {
+        val left = entity.left.toInt()
+        val right = entity.right.toInt()
+        val top = entity.top.toInt()
+        val bottom = entity.bottom.toInt()
+
+        if (left < 0) entity.x = 0.0
+        if (right > cols) entity.x = cols - entity.width
+        if (top < 0) entity.y = 0.0
+        if (bottom > rows) entity.position.y = rows - entity.height
+
+        for (x in left..right) {
+            for (y in top..bottom) {
+                val tile = blocks[x + y * cols]
+
+                if (tile.collider == Block.Collider.BOX) {
+                    return true
+                }
+            }
+        }
+
+        return false
     }
 
     override fun update(view: View, game: Game, time: Time, input: Input) {
@@ -102,43 +118,5 @@ class Level(private val viewport: Box, val cols: Int, val rows: Int, val blockSi
         camera.render(view, game, renderer)
 
         renderer.pop()
-    }
-}
-
-enum class MyBlocks(override val collider: Block.Collider) : Block {
-    A(Block.Collider.NONE),
-    B(Block.Collider.NONE),
-    C(Block.Collider.BOX),
-    D(Block.Collider.BOX);
-
-    override val spriteIndex = ordinal
-
-    companion object {
-        fun random() = entries.random()
-    }
-}
-
-class TestEntity(level: Level) : Entity(level, 0.0, 0.0, 1.0, 1.0) {
-    private val wasd = VectorMap.getWASD(velocity)
-
-    private val walkSpeed = 0.1
-    private val runSpeed = 0.25
-
-    private var speed = 0.0
-
-    override fun update(view: View, game: Game, time: Time, input: Input) {
-        wasd.update(input)
-
-        val targetSpeed = if (input.keyHeld(Key.J)) runSpeed else walkSpeed
-
-        speed = speed.tween(targetSpeed, 0.1, 0.001)
-
-        position += velocity * speed * time.delta
-    }
-
-    override fun render(view: View, game: Game, renderer: Renderer) {
-        renderer.color = Colors.CSS.mediumPurple
-
-        renderer.fillOval(this * level.blockSize.toDouble())
     }
 }
