@@ -7,6 +7,7 @@
  **************************************************************/
 package kakkoiichris.hypergame.util.math
 
+import kakkoiichris.hypergame.media.ColorOp
 import kotlin.math.abs
 
 /**
@@ -120,6 +121,12 @@ fun range(vararg values: Double) =
 
 fun range(vararg values: Int) =
     max(*values) - min(*values)
+
+fun lerp(a: Double, b: Double, t: Double)=
+    a + (b - a) * t
+
+fun lerp(a: Int, b: Int, t: Double)=
+    a + (b - a) * t
 
 fun Double.tween(target: Double, amount: Double) =
     this + (target - this) * amount
