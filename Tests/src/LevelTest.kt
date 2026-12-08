@@ -86,7 +86,7 @@ enum class MyBlocks(override val collider: Block.Collider) : Block {
     }
 }
 
-class TestEntity: Entity( 0.0, 0.0, 1.0, 1.0) {
+class TestEntity : Entity(0.0, 0.0, 1.0, 1.0) {
     private val wasd = VectorMap.getWASD(velocity)
 
     private val walkSpeed = 0.1

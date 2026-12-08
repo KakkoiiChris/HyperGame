@@ -58,8 +58,8 @@ open class Camera(private val level: Level, bounds: Box) : Box(bounds), Renderab
             lockVertical = value
         }
 
-    val visibleCols = width/level.blockSize
-    val visibleRows = height/level.blockSize
+    val visibleCols = width / level.blockSize
+    val visibleRows = height / level.blockSize
 
     override fun update(view: View, game: Game, time: Time, input: Input) {
         val original = center

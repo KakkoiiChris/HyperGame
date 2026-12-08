@@ -6,7 +6,7 @@ class FreeformPath(val spans: List<Span>) {
     val delta = 1.0 / spans.size
 
     fun getPosition(t: Double): Vector {
-        val tc = t.clamp(0.0, 1.0)
+        val tc = t % 1
 
         val index = floor(tc * spans.size).toInt()
         val i = (tc * spans.size) % 1.0
