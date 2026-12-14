@@ -23,9 +23,9 @@ import java.awt.event.*
  * @since 1/31/2018, 18:55
  */
 class Input internal constructor(private val view: View) : KeyListener,
-                                                           MouseListener,
-                                                           MouseMotionListener,
-                                                           MouseWheelListener {
+    MouseListener,
+    MouseMotionListener,
+    MouseWheelListener {
     private val keys = Key.entries.associate { it.code to Toggle(it) }
 
     private val buttons = Button.entries.associate { it.code to Toggle(it) }
@@ -79,6 +79,30 @@ class Input internal constructor(private val view: View) : KeyListener,
 
     fun getTypedChar() =
         typed.removeFirstOrNull()
+
+    fun getKeyDownIndex(start: Key, end: Key): Int {
+        for (i in start.code..end.code) {
+            if (keys[i]?.isDown == true) return i - start.code
+        }
+
+        return -1
+    }
+
+    fun getKeyHeldIndex(start: Key, end: Key): Int {
+        for (i in start.code..end.code) {
+            if (keys[i]?.isHeld == true) return i - start.code
+        }
+
+        return -1
+    }
+
+    fun getKeyUpIndex(start: Key, end: Key): Int {
+        for (i in start.code..end.code) {
+            if (keys[i]?.isUp == true) return i - start.code
+        }
+
+        return -1
+    }
 
     fun buttonDown(button: Button) =
         mouseEnabled && buttons[button.code]!!.isDown
