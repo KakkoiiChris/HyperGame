@@ -10,6 +10,7 @@ package kakkoiichris.hypergame.view
 import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
 import kakkoiichris.hypergame.media.Renderer
+import kakkoiichris.hypergame.media.Sprite
 import kakkoiichris.hypergame.util.Time
 import kakkoiichris.hypergame.util.math.Box
 import kakkoiichris.hypergame.util.math.Vector
@@ -25,7 +26,7 @@ interface View {
     val isResizable get() = config.isResizable
     val frameRate get() = config.frameRate
 
-    val image: BufferedImage
+    val image: Sprite
 
     val input: Input
     val renderer: Renderer
@@ -39,7 +40,7 @@ interface View {
 
     val canvas: Canvas
 
-    fun getScreenshot(): BufferedImage
+    fun getScreenshot(): Sprite
 
     fun open(game: Game)
 

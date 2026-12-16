@@ -10,16 +10,16 @@ package kakkoiichris.hypergame.view
 import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
 import kakkoiichris.hypergame.media.Renderer
+import kakkoiichris.hypergame.media.Sprite
 import kakkoiichris.hypergame.util.Time
 import java.awt.Canvas
 import java.awt.Dimension
 import java.awt.Graphics2D
-import java.awt.image.BufferedImage
 
 class Screen(override val config: Config = Config()) : View {
     override val input = Input(this)
 
-    override val image = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
+    override val image = Sprite(width, height)
     override val renderer = Renderer(image.graphics as Graphics2D)
 
     override var updateCount = 0; private set
@@ -43,8 +43,8 @@ class Screen(override val config: Config = Config()) : View {
         canvas.createBufferStrategy(2)
     }
 
-    override fun getScreenshot(): BufferedImage {
-        val copy = BufferedImage(canvas.width, canvas.height, BufferedImage.TYPE_INT_RGB)
+    override fun getScreenshot(): Sprite {
+        val copy = Sprite(canvas.width, canvas.height)
 
         val g = copy.createGraphics()
 

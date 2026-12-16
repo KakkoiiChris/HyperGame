@@ -10,11 +10,11 @@ package kakkoiichris.hypergame.view
 import kakkoiichris.hypergame.Game
 import kakkoiichris.hypergame.input.Input
 import kakkoiichris.hypergame.media.Renderer
+import kakkoiichris.hypergame.media.Sprite
 import kakkoiichris.hypergame.util.Time
 import java.awt.*
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
-import java.awt.image.BufferedImage
 
 /**
  * HyperGame > BlurFilter.kt
@@ -29,7 +29,7 @@ class Window(override val config: Config = Config()) : View {
 
     override val input = Input(this)
 
-    override val image = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
+    override val image = Sprite(width, height)
     override val renderer = Renderer(image.graphics as Graphics2D)
 
     override var updateCount = 0; private set
@@ -68,8 +68,8 @@ class Window(override val config: Config = Config()) : View {
         canvas.createBufferStrategy(2)
     }
 
-    override fun getScreenshot(): BufferedImage {
-        val screenshot = BufferedImage(canvas.width, canvas.height, BufferedImage.TYPE_INT_RGB)
+    override fun getScreenshot(): Sprite {
+        val screenshot = Sprite(canvas.width, canvas.height)
 
         val graphics = screenshot.createGraphics()
         graphics.drawImage(image, 0, 0, null)
